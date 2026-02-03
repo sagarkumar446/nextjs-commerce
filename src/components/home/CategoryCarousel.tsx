@@ -17,16 +17,10 @@ const CategoryCarousel: FC<CategoryCarouselProps> = async ({
   try {
     const data = await graphqlRequest<any>(
       GET_HOME_CATEGORIES,
-      {},
-      {
-        tags: ["categories"],
-        life: "days",
-      }
     );
 
-    const categories =
+    const categories: any[] =
       data?.categories?.edges?.map((edge: any) => edge.node) || [];
-
     const topCategories = categories
       .filter((category: any) => category.id !== "1")
       .sort((a: any, b: any) => (a.position || 0) - (b.position || 0))
